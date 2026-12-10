@@ -159,7 +159,17 @@ public class BigramModel {
      * @pre: fileName is a legal file path
      */
     public void loadModel(String fileName) throws IOException { // Question 4
-        
+        BufferedReader vocReader = new BufferedReader(new FileReader(fileName + VOC_FILE_SUFFIX));
+        String line1 = vocReader.readLine();
+        String[] parts = line1.split("\\s+");
+        int p = Integer.parseInt(parts[0]);
+        String[] arrP = new String[p];
+        for(int i = 0; i<p; i++){
+            String[] temp = vocReader.readLine().split(",", 2);
+            arrP[Integer.parseInt(temp[0])] = temp[1];
+
+        }
+        vocReader.close();
 
     }
 
