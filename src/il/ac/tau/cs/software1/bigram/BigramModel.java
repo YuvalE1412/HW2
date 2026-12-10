@@ -170,7 +170,20 @@ public class BigramModel {
 
         }
         vocReader.close();
-
+          int[][] countsP = new int[p][p];
+    BufferedReader countsReader = new BufferedReader(new FileReader(fileName + COUNTS_FILE_SUFFIX));
+    String line;
+    while ((line = countsReader.readLine()) != null) {
+        String[] pairAndCount = line.split(":");         
+        String[] pair = pairAndCount[0].split(",");      
+        int row = Integer.parseInt(pair[0]);
+        int col = Integer.parseInt(pair[1]);
+        int count = Integer.parseInt(pairAndCount[1].trim());
+        countsP[row][col] = count;
+    }
+    countsReader.close();
+    mVocabulary = arrP;
+    mBigramCounts = countsP;
     }
 
     /*
